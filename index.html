@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>الموظفين - دليل وعروض الحي</title>
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="الموظفين" />
+    <meta name="theme-color" content="#0b111b" />
+    <style>
+      /* شاشة البداية: الخلفية مالية الشاشة من غير حدود، والشعار بحجمه الطبيعي في النص */
+      #splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; align-items: center; justify-content: center;
+        background:
+          radial-gradient(115% 65% at 50% 42%, rgba(212,176,96,0.15) 0%, rgba(212,176,96,0.045) 40%, rgba(11,17,27,0) 72%),
+          linear-gradient(180deg, #101826 0%, #0b111b 55%, #080b11 100%);
+        transition: opacity 0.35s ease;
+      }
+      /* ممنوع أي تكبير للشعار: أقصى عرض 512 بكسل (مقاس الأصل) أو 48% من عرض الشاشة */
+      #splash img { width: min(512px, 48vw); height: auto; display: block; }
+      #splash.is-gone { opacity: 0; pointer-events: none; }
+      html, body { margin: 0; background: #0b111b; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-BZ9_tZvS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-3Sr7SGZM.css">
+  </head>
+  <body>
+    <div id="splash"><img src="./icon-512.png" width="512" height="512" alt="" /></div>
+    <div id="root"></div>
+    <script>
+      // التطبيق بيتثبّت على الشاشة الرئيسية ويفتح لوحده، ولو النت وقع بيفتح شاشة «مفيش اتصال».
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
